@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio - {Dr.Code}</title>
+  <meta name="description" content="Las herramientas con las que trabajo y los seis proyectos que ya publiqué: landing, web corporativa, catálogo, tarjeta digital, agenda y panel de gestión.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{Dr.Code}">
+  <meta property="og:title" content="Portafolio - {Dr.Code}">
+  <meta property="og:description" content="Mis skills y seis proyectos reales que puedes abrir y probar.">
+  <meta property="og:url" content="https://idroj001.github.io/web-drcode/portafolio.html">
+  <link rel="canonical" href="https://idroj001.github.io/web-drcode/portafolio.html">
+  <meta property="og:image" content="https://idroj001.github.io/web-drcode/assets/og-image.jpg">
+  <meta property="og:image:alt" content="Logotipo de {Dr.Code} sobre fondo oscuro: Soluciones digitales para tu negocio">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_EC">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://idroj001.github.io/web-drcode/assets/og-image.jpg">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('drcode_theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <canvas id="matrix"></canvas>
+  
+  <div id="header-container"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="container">
+      <section class="section" id="skills">
+        <h1 class="section-title">Skills &amp; Herramientas</h1>
+        <div id="skills-carousel"></div>
+      </section>
+
+      <section class="section" id="proyectos">
+        <h2 class="section-title">Proyectos publicados</h2>
+        <p class="section-lead">No son maquetas: ábrelos y pruébalos. Cada tarjeta guarda su captura y el enlace al sitio real.</p>
+
+        <div class="work-grid">
+          <article class="work-card">
+            <button type="button" class="work-demo work-demo--shot" data-title="Landing page" data-shot-pc="assets/trabajos/landing-pc.jpg" data-shot-movil="assets/trabajos/landing-movil.jpg" aria-controls="workModal" aria-haspopup="dialog" aria-expanded="false" aria-label="Vista previa de Landing page">
+              <img src="assets/trabajos/landing-pc.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
+              <span class="work-demo-badge">Vista previa</span>
+            </button>
+            <div class="work-body">
+              <div class="work-head">
+                <h3 class="work-title">Landing page</h3>
+              </div>
+              <p class="work-desc">Una sola página pensada para que te escriban.</p>
+              <div class="work-actions">
+                <a class="work-link work-link--cta" href="https://idroj001.github.io/DrCode-landing/" target="_blank" rel="noopener">
+                  Visitar sitio
+                  <svg viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32H320zM80 32C35.8 32 0 67.8 0 112V432c0 44.2 35.8 80 80 80H400c44.2 0 80-35.8 80-80V320c0-17.7-14.3-32-32-32s-32 14.3-32 32V432c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16H192c17.7 0 32-14.3 32-32s-14.3-32-32-32H80z"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <button type="button" class="work-demo work-demo--shot" data-title="Web corporativa" data-shot-pc="assets/trabajos/web-pc.jpg" data-shot-movil="assets/trabajos/web-movil.jpg" aria-controls="workModal" aria-haspopup="dialog" aria-expanded="false" aria-label="Vista previa de Web corporativa">
+              <img src="assets/trabajos/web-pc.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
+              <span class="work-demo-badge">Vista previa</span>
+            </button>
+            <div class="work-body">
+              <div class="work-head">
+                <h3 class="work-title">Web corporativa</h3>
+              </div>
+              <p class="work-desc">De 3 a 5 páginas con tus servicios y tu contacto.</p>
+              <div class="work-actions">
+                <a class="work-link work-link--cta" href="index.html">
+                  Visitar sitio
+                  <svg viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32H320zM80 32C35.8 32 0 67.8 0 112V432c0 44.2 35.8 80 80 80H400c44.2 0 80-35.8 80-80V320c0-17.7-14.3-32-32-32s-32 14.3-32 32V432c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16H192c17.7 0 32-14.3 32-32s-14.3-32-32-32H80z"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <button type="button" class="work-demo work-demo--shot" data-title="Catálogo de compras" data-shot-pc="assets/trabajos/catalogo-pc.jpg" data-shot-movil="assets/trabajos/catalogo-movil.jpg" aria-controls="workModal" aria-haspopup="dialog" aria-expanded="false" aria-label="Vista previa de Catálogo de compras">
+              <img src="assets/trabajos/catalogo-pc.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
+              <span class="work-demo-badge">Vista previa</span>
+            </button>
+            <div class="work-body">
+              <div class="work-head">
+                <h3 class="work-title">Catálogo de compras</h3>
+              </div>
+              <p class="work-desc">Un catálogo con precios fijos y carrito que arma el pedido.</p>
+              <div class="work-actions">
+                <a class="work-link work-link--cta" href="https://idroj001.github.io/catalogo-drcode/" target="_blank" rel="noopener">
+                  Visitar sitio
+                  <svg viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32H320zM80 32C35.8 32 0 67.8 0 112V432c0 44.2 35.8 80 80 80H400c44.2 0 80-35.8 80-80V320c0-17.7-14.3-32-32-32s-32 14.3-32 32V432c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16H192c17.7 0 32-14.3 32-32s-14.3-32-32-32H80z"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <button type="button" class="work-demo work-demo--shot" data-title="Tarjeta digital" data-shot-pc="assets/trabajos/tarjeta-pc.jpg" data-shot-movil="assets/trabajos/tarjeta-movil.jpg" aria-controls="workModal" aria-haspopup="dialog" aria-expanded="false" aria-label="Vista previa de Tarjeta digital">
+              <img src="assets/trabajos/tarjeta-pc.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
+              <span class="work-demo-badge">Vista previa</span>
+            </button>
+            <div class="work-body">
+              <div class="work-head">
+                <h3 class="work-title">Tarjeta digital</h3>
+              </div>
+              <p class="work-desc">Tu presentación con QR, compartible en un enlace.</p>
+              <div class="work-actions">
+                <a class="work-link work-link--cta" href="https://idroj001.github.io/tarjeta-drcode/" target="_blank" rel="noopener">
+                  Visitar sitio
+                  <svg viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32H320zM80 32C35.8 32 0 67.8 0 112V432c0 44.2 35.8 80 80 80H400c44.2 0 80-35.8 80-80V320c0-17.7-14.3-32-32-32s-32 14.3-32 32V432c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16H192c17.7 0 32-14.3 32-32s-14.3-32-32-32H80z"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <button type="button" class="work-demo work-demo--shot" data-title="Agendamiento" data-shot-pc="assets/trabajos/agenda-pc.jpg" data-shot-movil="assets/trabajos/agenda-movil.jpg" aria-controls="workModal" aria-haspopup="dialog" aria-expanded="false" aria-label="Vista previa de Agendamiento">
+              <img src="assets/trabajos/agenda-pc.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
+              <span class="work-demo-badge">Vista previa</span>
+            </button>
+            <div class="work-body">
+              <div class="work-head">
+                <h3 class="work-title">Agendamiento</h3>
+              </div>
+              <p class="work-desc">Tus clientes reservan su cita sin escribirte.</p>
+              <div class="work-actions">
+                <a class="work-link work-link--cta" href="https://agenda.jordy-kombi.workers.dev" target="_blank" rel="noopener">
+                  Visitar sitio
+                  <svg viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32H320zM80 32C35.8 32 0 67.8 0 112V432c0 44.2 35.8 80 80 80H400c44.2 0 80-35.8 80-80V320c0-17.7-14.3-32-32-32s-32 14.3-32 32V432c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16H192c17.7 0 32-14.3 32-32s-14.3-32-32-32H80z"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <button type="button" class="work-demo work-demo--shot" data-title="Panel de gestión" data-shot-pc="assets/trabajos/dashboard-pc.jpg" data-shot-movil="assets/trabajos/dashboard-movil.jpg" aria-controls="workModal" aria-haspopup="dialog" aria-expanded="false" aria-label="Vista previa de Panel de gestión">
+              <img src="assets/trabajos/dashboard-pc.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
+              <span class="work-demo-badge">Vista previa</span>
+            </button>
+            <div class="work-body">
+              <div class="work-head">
+                <h3 class="work-title">Panel de gestión <span class="work-tag">interno</span></h3>
+              </div>
+              <p class="work-desc">Clientes, tareas y presupuestos en un solo panel.</p>
+              <div class="work-actions">
+                <span class="work-link work-link--muted">Proyecto interno</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="work-note">Menú digital, web de estudios, finanzas personales, chatbot WhatsApp y automatizaciones: muestras en preparación.</p>
+      </section>
+
+      <section class="section" style="text-align: center;">
+        <h2>¿Listo para trabajar conmigo?</h2>
+        <p style="margin-bottom: 1.5rem;">Contáctame y descubre cómo puedo ayudarte.</p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+          <a href="contacto.html" class="btn btn-primary">Contactar</a>
+          <a href="https://agenda.jordy-kombi.workers.dev" class="btn btn-secondary" target="_blank" rel="noopener">Agendar Cita</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="work-modal" id="workModal" aria-hidden="true">
+    <div class="work-modal-backdrop"></div>
+    <div class="work-modal-dialog" role="dialog" aria-modal="true" aria-label="Vista previa del proyecto" tabindex="-1">
+      <button type="button" class="work-modal-close" aria-label="Cerrar vista previa">
+        <svg viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg>
+      </button>
+      <img class="work-modal-img work-modal-img--pc" alt="" width="800" height="500" decoding="async">
+      <img class="work-modal-img work-modal-img--movil" alt="" width="300" height="650" decoding="async">
+    </div>
+  </div>
+
+  <div id="modal-container"></div>
+  <div id="footer-container"></div>
+
+  <script src="js/canvas.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -3,7 +3,7 @@ import { test, expect, gotoReady } from './support/fixtures.mjs';
 const REAL_PAGES = [
   ['/index.html', 'index.html'],
   ['/servicios.html', 'servicios.html'],
-  ['/skills.html', 'skills.html'],
+  ['/portafolio.html', 'portafolio.html'],
   ['/contacto.html', 'contacto.html'],
 ];
 

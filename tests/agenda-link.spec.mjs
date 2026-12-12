@@ -18,14 +18,16 @@ test.describe('enlace al sistema de agendamiento', () => {
   test('el CTA del inicio abre el agenda en lugar del calendario interno', async ({ page }) => {
     await gotoReady(page, '/index.html');
 
-    await expect(page.getByRole('link', { name: 'Agendar Cita' })).toHaveAttribute(
-      'href',
-      AGENDA_URL,
-    );
+    const cta = page.locator('#empezar').getByRole('link', { name: /agendar/i });
+    await expect(cta).toHaveCount(1);
+    await expect(cta).toHaveAttribute('href', AGENDA_URL);
+
+    // El botón principal del cierre es WhatsApp: la agenda es la alternativa.
+    await expect(page.locator('#empezar .btn-primary')).toHaveAttribute('href', /^https:\/\/wa\.me\//);
   });
 
-  test('el botón de skills abre el agenda en lugar del calendario interno', async ({ page }) => {
-    await gotoReady(page, '/skills.html');
+  test('el botón de portafolio abre la agenda en lugar del calendario interno', async ({ page }) => {
+    await gotoReady(page, '/portafolio.html');
 
     await expect(page.getByRole('link', { name: 'Agendar Cita' })).toHaveAttribute(
       'href',
@@ -34,7 +36,7 @@ test.describe('enlace al sistema de agendamiento', () => {
   });
 
   test('la tarjeta de portafolio Agendamiento visita el agenda real', async ({ page }) => {
-    await gotoReady(page, '/servicios.html');
+    await gotoReady(page, '/portafolio.html');
 
     const card = page
       .locator('.work-card')

@@ -3,7 +3,7 @@ import { test, expect, gotoReady } from './support/fixtures.mjs';
 const REAL_PAGES = [
   '/index.html',
   '/servicios.html',
-  '/skills.html',
+  '/portafolio.html',
   '/contacto.html',
 ];
 
@@ -39,6 +39,31 @@ test.describe('estructura compartida', () => {
     });
   }
 
+  test('el footer enlaza al inicio desde el logo y a las tres redes', async ({ page }) => {
+    await gotoReady(page, '/index.html');
+
+    const logo = page.locator('footer a.footer-logo');
+    await expect(logo).toHaveAttribute('href', 'index.html');
+    await expect(logo).toContainText('Code');
+    await expect(page.locator('footer .footer-home')).toHaveCount(0);
+
+    const social = page.locator('footer .footer-social a');
+    await expect(social).toHaveCount(3);
+
+    const expected = [
+      ['Facebook', 'https://www.facebook.com/profile.php?id=61596009542212'],
+      ['GitHub', 'https://github.com/Idroj001'],
+      ['LinkedIn', 'https://www.linkedin.com/in/jordy-morales-abaa66243/'],
+    ];
+
+    for (const [name, href] of expected) {
+      const link = page.getByRole('link', { name, exact: true });
+      await expect(link).toHaveAttribute('href', href);
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAttribute('rel', 'noopener');
+    }
+  });
+
   test('ninguna página real tiene IDs duplicados', async ({ page }) => {
     for (const path of REAL_PAGES) {
       await gotoReady(page, path);
@@ -62,16 +87,18 @@ test.describe('estructura compartida', () => {
 
   });
 
-  test('servicios.html muestra paneles de precios y portafolio sin botones Solicitar', async ({ page }) => {
+  test('servicios.html muestra paneles de precios sin portafolio ni botones Solicitar', async ({ page }) => {
     await gotoReady(page, '/servicios.html');
 
     await expect(page.locator('.term-panel')).toHaveCount(4);
     await expect(page.locator('.term-cta')).toHaveCount(0);
     await expect(page.locator('#contactModal')).toHaveCount(0);
-    await expect(page.locator('.work-card')).toHaveCount(6);
-    await expect(page.getByRole('button', { name: 'Vista previa' })).toHaveCount(6);
-    await expect(page.getByRole('link', { name: 'Visitar sitio' })).toHaveCount(5);
-    await expect(page.getByRole('link', { name: 'Ver demo', exact: true })).toHaveCount(0);
+    await expect(page.locator('.work-card')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Vista previa' })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'Ver los 6 proyectos del portafolio' })).toHaveAttribute(
+      'href',
+      'portafolio.html',
+    );
   });
 
   test('los paneles de servicios no desbordan en tablet ni en móvil', async ({ page }) => {

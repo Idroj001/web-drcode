@@ -8,6 +8,8 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let drops = [];
 let animId = null;
 let gradient = null;
+let lastFrame = 0;
+const FRAME_MS = 1000 / 30; /* 30 fps: el efecto no necesita 60 */
 
 function isDark() {
   return document.documentElement.getAttribute('data-theme') === 'dark';
@@ -34,7 +36,11 @@ function sizeCanvas() {
   );
 }
 
-function draw() {
+function draw(now) {
+  animId = requestAnimationFrame(draw);
+  if (now - lastFrame < FRAME_MS) return;
+  lastFrame = now;
+
   ctx.fillStyle = trailColor();
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -53,8 +59,6 @@ function draw() {
       drops[i] = 0;
     }
   }
-
-  animId = requestAnimationFrame(draw);
 }
 
 function stop() {
@@ -70,7 +74,7 @@ function start() {
     stop();
     return;
   }
-  if (!animId) draw();
+  if (!animId) animId = requestAnimationFrame(draw);
 }
 
 sizeCanvas();

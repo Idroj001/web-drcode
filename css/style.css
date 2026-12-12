@@ -24,7 +24,7 @@
   --text: #111111;
   --text-muted: #555555;
   --text-subtle: #666666;
-  --text-faint: #767676;
+  --text-faint: #6b6b6b;
   --on-accent: #ffffff;
   --on-neon: #111111;
   --on-dark: #f4f6f5;
@@ -334,8 +334,11 @@ footer {
 }
 
 .footer-logo {
+  display: inline-flex;
+  align-items: center;
   font-family: 'VT323', monospace;
   font-size: 1.5rem;
+  text-decoration: none;
 }
 
 .footer-logo .logo-braces {
@@ -347,7 +350,15 @@ footer {
   font-size: 0.95rem;
 }
 
-.footer-home {
+/* El logo es el enlace a la portada; las redes viven a la derecha, donde
+   antes estaba el icono de la casita. */
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.footer-social a {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -359,15 +370,15 @@ footer {
   transition: all 0.2s ease;
 }
 
-.footer-home:hover {
+.footer-social a:hover {
   background: var(--green-accent);
   color: var(--on-accent);
   transform: translateY(-2px);
 }
 
-.footer-home svg {
-  width: 20px;
-  height: 20px;
+.footer-social svg {
+  width: 18px;
+  height: 18px;
   fill: currentColor;
 }
 
@@ -393,6 +404,21 @@ footer {
   padding: 4rem 1rem;
 }
 
+/* Portada: precios y el "por qué" comparten un ritmo más corto para que la
+   prueba quede cerca del precio sin apretar el resto del sitio. */
+.home-flow {
+  margin-bottom: 0;
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+/* Aire extra bajo el carrusel: el "por qué" arrancaba pegado al precio. */
+@media (min-width: 901px) {
+  #ventajas {
+    padding-top: 6.25rem; /* 2.5rem de serie + 60px */
+  }
+}
+
 .card {
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
@@ -414,8 +440,7 @@ footer {
    el anillo del borde. --shine-angle se interpola con @property. */
 
 .card--shine,
-.term-panel,
-.work-body {
+.term-panel {
   position: relative;
   border-color: var(--card-border);
   box-shadow: 0 0 18px var(--card-glow);
@@ -423,7 +448,7 @@ footer {
 
 .card--shine::before,
 .term-panel::before,
-.work-body::before {
+.work-card::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -444,6 +469,25 @@ footer {
   filter: drop-shadow(0 0 5px var(--shine-glow));
   pointer-events: none;
   animation: card-shine 4.5s linear infinite;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* El brillo gira solo al interactuar: doce gradientes cónicos animados a la vez
+   castigan el pintado en móviles de gama baja. */
+.card--shine:hover::before,
+.card--shine:focus-within::before,
+.term-panel:hover::before,
+.term-panel:focus-within::before,
+.work-card:hover::before,
+.work-card:focus-within::before {
+  opacity: 1;
+  animation: card-shine 4.5s linear infinite;
+}
+
+/* El anillo del portafolio pasa por encima de la captura. */
+.work-card::before {
+  z-index: 1;
 }
 
 .card--shine:nth-child(2)::before,
@@ -470,27 +514,27 @@ footer {
 }
 
 /* El portafolio va más despacio (8s) y desfasado */
-.work-body::before {
+.work-card::before {
   animation-duration: 8s;
 }
 
-.work-card:nth-child(2) .work-body::before {
+.work-card:nth-child(2)::before {
   animation-delay: -1.3s;
 }
 
-.work-card:nth-child(3) .work-body::before {
+.work-card:nth-child(3)::before {
   animation-delay: -2.6s;
 }
 
-.work-card:nth-child(4) .work-body::before {
+.work-card:nth-child(4)::before {
   animation-delay: -3.9s;
 }
 
-.work-card:nth-child(5) .work-body::before {
+.work-card:nth-child(5)::before {
   animation-delay: -5.2s;
 }
 
-.work-card:nth-child(6) .work-body::before {
+.work-card:nth-child(6)::before {
   animation-delay: -6.5s;
 }
 
@@ -500,17 +544,42 @@ footer {
   }
 }
 
+/* La portada ocupa la primera pantalla: el bloque entero queda centrado y
+   "Servicios y precios" arranca justo al hacer scroll. Los 7rem son el
+   padding-top de `main` (header fijo incluido). */
 .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
   text-align: center;
-  padding: 4rem 1rem;
+  min-height: calc(100vh - 7rem);
+  min-height: calc(100svh - 7rem);
+  padding: 3rem 1rem 2.5rem;
 }
 
+/* El logo es el primer golpe de vista: ~3× el del header. Sigue siendo
+   decorativo (el h1 carga el mensaje), así que crecer no cuesta accesibilidad. */
 .hero-logo {
   display: inline-flex;
   align-items: center;
+  justify-self: center;
   font-family: 'VT323', monospace;
-  font-size: clamp(4rem, 10vw, 8rem);
-  margin-bottom: 1.5rem;
+  font-size: clamp(7.5rem, 16vw, 13.5rem);
+  line-height: 1.05;
+  margin-bottom: 0.4rem;
+}
+
+/* En móvil se queda, pero a un tercio del tamaño de escritorio: el header ya
+   muestra {Dr.Code}, así que aquí el logo acompaña sin empujar los botones. */
+@media (max-width: 640px) {
+  .hero-logo {
+    font-size: clamp(3.5rem, 16vw, 6rem);
+    margin-bottom: 0.9rem;
+  }
+
+  .hero {
+    padding: 1.5rem 1rem 2rem;
+  }
 }
 
 .hero-logo .logo-braces {
@@ -528,8 +597,29 @@ footer {
 }
 
 .hero-title {
-  font-size: clamp(1.5rem, 4vw, 2.5rem);
-  margin-bottom: 1rem;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  margin: 0 auto 0.6rem;
+  color: var(--green-text);
+}
+
+/* La promesa en una línea: qué ganas y en cuánto. */
+.hero-claim {
+  max-width: 42em;
+  margin: 0 auto 0.4rem;
+  color: var(--text);
+  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+}
+
+.hero-price {
+  max-width: 42em;
+  margin: 0 auto 1.9rem;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+.hero-price strong {
+  color: var(--green-text);
+  font-weight: 400;
 }
 
 .hero-subtitle {
@@ -539,6 +629,11 @@ footer {
   margin: 0 auto 2rem;
 }
 
+.hero-subtitle strong {
+  color: var(--green-text);
+  font-weight: 400;
+}
+
 .hero-cta {
   display: flex;
   gap: 1rem;
@@ -546,15 +641,14 @@ footer {
   flex-wrap: wrap;
 }
 
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-  margin-top: 2rem;
+section[id] {
+  scroll-margin-top: 6rem;
 }
 
-.service-card {
-  text-align: center;
+/* Las tarjetas de la portada aterrizan en un detalle concreto: sin esto el
+   panel queda debajo de la cabecera fija. */
+.term-more {
+  scroll-margin-top: 6rem;
 }
 
 /* ===== Servicios (paneles terminal) ===== */
@@ -652,8 +746,8 @@ footer {
 
 .term-toggle {
   flex: none;
-  width: 1.9rem;
-  height: 1.9rem;
+  width: 2.75rem;
+  height: 2.75rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -900,18 +994,9 @@ footer {
 }
 
 .work-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-}
-
-.work-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.95rem 1.1rem 1rem;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 1rem;
@@ -921,10 +1006,71 @@ footer {
     box-shadow 0.3s ease;
 }
 
-.work-body:hover {
+.work-card:hover {
   background: var(--surface-hover);
   border-color: var(--border-strong);
   box-shadow: var(--card-shadow-hover);
+}
+
+.work-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.95rem 1.1rem 1.1rem;
+}
+
+/* La captura es el botón: un solo control para abrir el visor, y el
+   elemento más reconocible de la tarjeta. */
+.work-card .work-demo--shot {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: calc(1rem - 1px) calc(1rem - 1px) 0 0;
+  background: none;
+  overflow: hidden;
+  line-height: 0;
+  cursor: zoom-in;
+}
+
+.work-card .work-demo--shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.35s ease;
+}
+
+.work-card .work-demo--shot:hover,
+.work-card .work-demo--shot:focus-visible {
+  border-color: transparent;
+  background: none;
+}
+
+.work-card .work-demo--shot:hover img,
+.work-card .work-demo--shot:focus-visible img {
+  transform: scale(1.03);
+}
+
+.work-demo-badge {
+  position: absolute;
+  bottom: 0.7rem;
+  left: 0.7rem;
+  padding: 0.05rem 0.55rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.35rem;
+  background: var(--surface);
+  color: var(--green-text);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  pointer-events: none;
 }
 
 .work-title {
@@ -972,11 +1118,11 @@ footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 0.4rem 1.1rem;
   width: 100%;
   margin-top: auto;
-  padding-top: 0.35rem;
+  padding-top: 0.7rem;
 }
 
 .work-demo {
@@ -1024,8 +1170,22 @@ footer {
 
 .work-link:focus-visible,
 .work-demo:focus-visible {
-  outline: 2px solid var(--green-neon);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
+}
+
+/* Con la captura como disparador, el enlace al sitio real pasa a ser la
+   acción principal de la tarjeta. */
+.work-link--cta {
+  padding: 0.35rem 0.95rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.4rem;
+}
+
+.work-link--cta:hover {
+  border-color: var(--matrix-green);
+  background: var(--surface-hover);
+  border-bottom-color: var(--matrix-green);
 }
 
 .work-link--muted {
@@ -1128,47 +1288,522 @@ footer {
   display: none;
 }
 
-.service-icon {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-  display: block;
+/* En móvil se muestra la captura vertical y el cierre queda dentro del marco
+   para que no se recorte contra el borde de la pantalla. */
+@media (max-width: 640px) {
+  .work-modal-img--pc {
+    display: none;
+  }
+
+  .work-modal-img--movil {
+    display: block;
+  }
+
+  .work-modal-close {
+    top: 0.5rem;
+    right: 0.5rem;
+  }
 }
 
-.service-icon i,
-.why-icon i {
+/* ===== Servicios: lista ordenada con la tarjeta elegida expandida =====
+   La elegida ocupa la primera posición (columna izquierda, ventana 60% y
+   texto 40%); las demás se apilan a la derecha. El orden lo mueve JS con
+   `order`; sin JS las seis se apilan y cada una enlaza a su detalle. */
+
+.service-carousel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+  list-style: none;
+}
+
+.service-item {
+  display: flex;
+  min-width: 0;
+}
+
+.service-item:not(.is-active) {
+  grid-column: 2;
+  order: 1;
+}
+
+.service-item.is-active {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  order: 0;
+}
+
+.service-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  color: var(--text);
+  text-align: left;
+}
+
+.service-card:hover,
+.service-card:focus-visible {
+  color: var(--text);
+}
+
+.service-icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--green-text);
+}
+
+/* Iconos SVG inline: sustituyen a Font Awesome, que cargaba ~100 KB de CSS
+   desde un CDN para una docena de glifos. */
+.icon {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  vertical-align: -0.125em;
+  fill: currentColor;
+}
+
+.service-icon .icon {
   vertical-align: middle;
+}
+
+.contact-info .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--green-text);
+  vertical-align: -0.2em;
 }
 
 .service-title {
   color: var(--green-text);
-  margin-bottom: 0.5rem;
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+  line-height: 1.25;
 }
 
 .service-desc {
-  color: var(--gray-600);
-  margin-bottom: 1rem;
-  font-size: 1.1rem;
-  line-height: 1.7;
+  grid-area: desc;
+  overflow: hidden;
+  color: var(--text-subtle);
+  font-size: 0.95rem;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.why-grid {
+/* Fila compacta: icono, nombre, una línea de contexto y precio a la derecha.
+   La tarjeta entera es el enlace, así que no hay botón que competir. */
+
+/* Piezas que solo existen en la tarjeta expandida. */
+.service-item:not(.is-active) .service-window,
+.service-item:not(.is-active) .service-badge,
+.service-item:not(.is-active) .service-cta {
+  display: none;
+}
+
+.service-item .service-icon {
+  width: 1.6rem;
+  height: 1.6rem;
+  font-size: 1.6rem;
+}
+
+/* El mismo markup sirve para la fila compacta y para el bloque de texto de
+   la tarjeta expandida: solo cambia cómo se reparte. */
+.service-body {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
+  flex: 1;
+  grid-template-areas:
+    "head price"
+    "desc price";
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.05rem 0.9rem;
+  min-width: 0;
 }
 
-.why-card {
-  text-align: center;
+.service-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  grid-area: head;
 }
 
-.why-icon {
-  font-size: 2.5rem;
-  margin-bottom: 0.75rem;
+.service-price {
+  display: flex;
+  align-items: baseline;
+  align-self: center;
+  gap: 0.75rem;
+  grid-area: price;
+  color: var(--green-text);
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
+.service-price-full,
+.service-cta {
+  display: none;
+}
+
+.service-row-arrow {
+  margin-right: 0.2rem;
+  color: var(--text-faint);
+  transition: color 0.2s ease;
+}
+
+.service-card:hover .service-row-arrow,
+.service-card:focus-visible .service-row-arrow {
+  color: var(--matrix-green);
+}
+
+/* La tarjeta elegida: ventana arriba (60%) y texto abajo (40%). */
+.service-item.is-active .service-card {
+  display: grid;
+  grid-template-rows: 3fr 2fr;
+  align-items: stretch;
+  gap: 0;
+  min-height: 30rem;
+  padding: 0;
+  overflow: hidden;
+}
+
+.service-item.is-active .service-icon {
+  display: none;
+}
+
+.service-item.is-active .service-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem 1.4rem 1.2rem;
+}
+
+.service-item.is-active .service-title {
+  font-size: clamp(1.45rem, 2.2vw, 1.8rem);
+}
+
+.service-item.is-active .service-desc {
+  overflow: visible;
+  margin-top: 0.1rem;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  white-space: normal;
+}
+
+.service-item.is-active .service-price {
+  align-self: stretch;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  row-gap: 0.25rem;
+  margin-top: auto;
+  padding-top: 0.7rem;
+}
+
+.service-item.is-active .service-price-compact {
+  display: none;
+}
+
+.service-item.is-active .service-price-full,
+.service-item.is-active .service-cta {
+  display: inline;
+  white-space: nowrap;
+}
+
+/* La tarjeta entera es el enlace: "Ver detalle" solo señala el destino. */
+.service-cta {
+  margin-left: auto;
+  color: var(--text-subtle);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  transition: color 0.2s ease;
+}
+
+.service-card:hover .service-cta,
+.service-card:focus-visible .service-cta {
+  color: var(--green-text);
+}
+
+.service-badge {
+  padding: 0.05rem 0.6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--green-accent);
+  color: var(--on-accent);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Ventana de vista previa: barra con puntos y ruta, como un navegador.
+   Puro CSS, sin imágenes ni librerías. */
+.service-window {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-strong);
+}
+
+.service-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--chip);
+}
+
+.service-window-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.service-window-path {
+  margin-left: 0.4rem;
+  overflow: hidden;
+  color: var(--text-faint);
+  font-size: 0.9rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.service-window-body {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.service-window-body img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* Sin captura publicada, la ventana muestra la terminal del proyecto. */
+.service-window-body--term {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 1rem 1.3rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.term-mock-line {
+  overflow: hidden;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.term-mock-prompt {
+  margin-right: 0.15rem;
+  color: var(--green-text);
+}
+
+.term-mock-ok {
+  margin-right: 0.35rem;
+  color: var(--green-text);
+}
+
+.term-mock-time {
+  margin-left: 0.5rem;
+  color: var(--text-faint);
+}
+
+.term-mock-cursor {
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  background: var(--green-text);
+  vertical-align: -0.15em;
+  animation: term-blink 1.1s steps(1) infinite;
+}
+
+@keyframes term-blink {
+  0%, 45% { opacity: 1; }
+  55%, 100% { opacity: 0.15; }
+}
+
+.service-price-note {
+  color: var(--text-faint);
+}
+
+/* ===== ¿Por qué elegirme? (panel de comprobación) ===== */
+
+.why-panel {
+  max-width: 880px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  backdrop-filter: blur(5px);
+}
+
+/* Barra de ventana: la ruta del panel y los tres puntos. */
+.why-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.why-path {
+  color: var(--text-faint);
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+}
+
+.why-dots {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.why-dots i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.why-prompt {
+  margin: 0;
+  padding: 1rem 1.5rem 0.25rem;
+  color: var(--text-faint);
+  font-size: 1.05rem;
+}
+
+.why-caret {
+  margin-right: 0.35rem;
+  color: var(--green-text);
+}
+
+.why-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada comprobación es una fila: número, frase y el check. La frase queda
+   siempre visible: esconderla tras el hover la dejaría inalcanzable en táctil. */
+.why-row {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.85rem 1.5rem;
+  border-top: 1px solid var(--border);
+  transition: background-color 0.2s ease;
+}
+
+.why-row:first-child {
+  border-top: 0;
+}
+
+.why-row:hover,
+.why-row:focus-within {
+  background: var(--surface-hover);
+  box-shadow: inset 2px 0 0 var(--green-text);
+}
+
+.why-num {
+  padding-top: 0.2rem;
+  color: var(--text-faint);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  transition: color 0.2s ease;
+}
+
+.why-row:hover .why-num,
+.why-row:focus-within .why-num {
+  color: var(--green-text);
+}
+
+/* Títulos por encima del h3 estándar (32px en escritorio): en un panel de 880
+   px el tamaño de tarjeta se quedaba corto. */
 .why-title {
   color: var(--green-text);
-  margin-bottom: 0.5rem;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.25;
+  margin-bottom: 0.3rem;
+}
+
+.why-body p {
+  color: var(--text-muted);
+}
+
+/* VT323 no tiene negrita real: el peso se queda en 400 y el dato resalta por
+   color, no por faux bold. */
+.why-body strong {
+  color: var(--text);
+  font-weight: 400;
+}
+
+.why-check {
+  padding-top: 0.15rem;
+  color: var(--green-text);
+  font-size: 1.25rem;
+  opacity: 0.55;
+  transition: opacity 0.2s ease, text-shadow 0.2s ease;
+}
+
+.why-row:hover .why-check,
+.why-row:focus-within .why-check {
+  opacity: 1;
+  text-shadow: 0 0 10px var(--card-glow);
+}
+
+/* Cierre del registro: el resumen de las comprobaciones, en la misma barra que
+   la cabecera. Si se añade o quita una fila hay que actualizar el 7/7 a mano. */
+.why-foot {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1rem;
+  background: var(--bg-2);
+  border-top: 1px solid var(--border);
+  color: var(--text-faint);
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+}
+
+.why-ok {
+  color: var(--green-text);
+  font-size: 1rem;
+}
+
+@media (max-width: 640px) {
+  .why-prompt {
+    padding: 0.9rem 1rem 0.2rem;
+    font-size: 1rem;
+  }
+
+  .why-row {
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    gap: 0.6rem;
+    padding: 0.9rem 1rem;
+  }
+
+  .why-title {
+    font-size: 1.35rem;
+  }
 }
 
 .testimonials-grid {
@@ -1367,6 +2002,17 @@ footer {
   }
 }
 
+/* Puente desde servicios.html al portafolio. */
+.portfolio-link {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.portfolio-link a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .contact-section {
   max-width: 600px;
   margin: 0 auto;
@@ -1454,10 +2100,15 @@ footer {
   color: var(--green-text);
 }
 
-.contact-info i {
-  color: var(--green-text);
-  width: 1.25rem;
-  text-align: center;
+/* .contact-info a (0,1,1) le ganaba a .btn-primary (0,1,0) y dejaba el texto
+   del botón verde sobre fondo verde. */
+.contact-info a.btn {
+  color: var(--on-accent);
+}
+
+.contact-info a.btn:hover,
+.contact-info a.btn:focus {
+  color: var(--on-neon);
 }
 
 /* ===== FAQ (contacto) ===== */
@@ -1517,7 +2168,7 @@ footer {
 }
 
 .faq-item summary:focus-visible {
-  outline: 2px solid var(--green-neon);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
   border-radius: 0.25rem;
 }
@@ -1928,7 +2579,6 @@ footer {
   box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
 }
 
-
 .whatsapp-float:active {
   transform: scale(0.95);
 }
@@ -2001,6 +2651,28 @@ footer {
 }
 
 @media (max-width: 900px) {
+  /* Debajo de 900px la lista va en una columna: la elegida arriba y el resto
+     debajo, para que el 60/40 conserve su ancho. */
+  .service-carousel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .service-carousel .service-item,
+  .service-carousel .service-item.is-active {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .service-carousel .service-item.is-active .service-card {
+    min-height: 26rem;
+  }
+
+  /* En una columna hay alto de sobra: la frase se lee completa. */
+  .service-desc {
+    white-space: normal;
+  }
+
   .calendar-days {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -2062,7 +2734,7 @@ footer {
     align-items: center;
   }
 
-  .footer-home {
+  .footer-social {
     order: 2;
   }
 
@@ -2084,20 +2756,22 @@ footer {
     min-height: auto;
     padding: 3rem 1rem;
   }
-  
-  .hero {
-    min-height: auto;
-    padding: 6rem 1rem 4rem;
-  }
-  
-  .services-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 @media (max-width: 480px) {
   main {
     padding: 7rem 1rem 1rem;
+  }
+
+  /* Un solo margen lateral en móvil: main + .container + .section-small
+     sumaban 56px por lado y dejaban el contenido en 263px de 375px. */
+  .container {
+    padding: 0;
+  }
+
+  .section-small {
+    padding-left: 0;
+    padding-right: 0;
   }
   
   .hero {
@@ -2112,12 +2786,18 @@ footer {
     width: 100%;
   }
   
-  .services-grid {
-    grid-template-columns: 1fr;
+  /* La tarjeta expandida no puede imponer el ancho de la ventana: en 320px
+     la línea del comando se parte como en una consola real. */
+  .service-carousel .service-item.is-active .service-card {
+    min-height: 24rem;
   }
-  
-  .skills-grid {
-    grid-template-columns: repeat(2, 1fr);
+
+  .service-item.is-active .service-body {
+    padding: 0.85rem 1rem 1rem;
+  }
+
+  .term-mock-line {
+    white-space: normal;
   }
   
   .calendar-days {
