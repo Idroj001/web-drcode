@@ -62,6 +62,10 @@
   --matrix-opacity: 0.22;
   --focus-ring: #00663f;
 
+  /* Alto reservado para el header fijo. `main`, `.hero` y los anclajes lo
+     leen de aquí, así que tocar el header en móvil no rompe el pliegue. */
+  --header-h: 7rem;
+
   /* Alias heredados (se resuelven dinámicamente con el tema) */
   --cortina-green: var(--green-accent);
   --cortina-green-neon: var(--green-neon);
@@ -118,8 +122,14 @@ body {
 main {
   position: relative;
   z-index: 1;
-  padding: 7rem 1.5rem 2rem;
+  padding: var(--header-h) 1.5rem 2rem;
   min-height: 100vh;
+}
+
+/* El header es fijo: sin este margen el destino de un ancla queda debajo. */
+section[id],
+.term-panel {
+  scroll-margin-top: calc(var(--header-h) + 1rem);
 }
 
 .container {
@@ -362,8 +372,8 @@ footer {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: var(--chip);
   color: var(--text);
@@ -545,15 +555,15 @@ footer {
 }
 
 /* La portada ocupa la primera pantalla: el bloque entero queda centrado y
-   "Servicios y precios" arranca justo al hacer scroll. Los 7rem son el
+   "Servicios y precios" arranca justo al hacer scroll. `--header-h` es el
    padding-top de `main` (header fijo incluido). */
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: center;
   text-align: center;
-  min-height: calc(100vh - 7rem);
-  min-height: calc(100svh - 7rem);
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100svh - var(--header-h));
   padding: 3rem 1rem 2.5rem;
 }
 
@@ -1046,6 +1056,18 @@ section[id] {
   transition: transform 0.35s ease;
 }
 
+.work-card .work-demo--shot picture {
+  display: block;
+}
+
+/* En teléfono la captura de escritorio no se lee: usamos la vertical y un
+   encuadre más alto para que se vea la cabecera del sitio. */
+@media (max-width: 640px) {
+  .work-card .work-demo--shot img {
+    aspect-ratio: 3 / 4;
+  }
+}
+
 .work-card .work-demo--shot:hover,
 .work-card .work-demo--shot:focus-visible {
   border-color: transparent;
@@ -1178,6 +1200,7 @@ section[id] {
    acción principal de la tarjeta. */
 .work-link--cta {
   padding: 0.35rem 0.95rem;
+  min-height: 44px;
   border: 1px solid var(--border-strong);
   border-radius: 0.4rem;
 }
@@ -1886,6 +1909,8 @@ section[id] {
   align-items: center;
   justify-content: center;
   padding: 0 1rem;
+  /* El swipe horizontal mueve el carrusel; el vertical sigue haciendo scroll. */
+  touch-action: pan-y;
 }
 
 .carousel-slide {
@@ -1936,28 +1961,44 @@ section[id] {
 .carousel-dots {
   position: absolute;
   bottom: 5rem;
-  left: 50%;
-  transform: translateX(-50%);
+  /* Con `left: 50%` el ancho disponible se quedaba en la mitad y los 8
+     puntos se partían en dos filas; de borde a borde caben en una. */
+  left: 0;
+  right: 0;
   display: flex;
   gap: 0.75rem;
   flex-wrap: wrap;
   justify-content: center;
-  max-width: 90%;
 }
 
 .carousel-dot {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+/* El punto dibujado es de 14px; la caja de 28px es el área táctil real.
+   Así el control crece sin engordar el punto. */
+.carousel-dot::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   width: 14px;
   height: 14px;
   border-radius: 50%;
   border: 2px solid var(--green-accent);
   background: transparent;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  padding: 0;
-  flex-shrink: 0;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.carousel-dot.active {
+.carousel-dot.active::after {
   background: var(--green-accent);
   box-shadow: 0 0 10px var(--green-neon);
 }
@@ -1975,8 +2016,22 @@ section[id] {
     max-width: 260px;
   }
   .carousel-dot {
+    width: 24px;
+    height: 24px;
+  }
+  .carousel-dot::after {
     width: 12px;
     height: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* En el teléfono los flotantes ocupan las esquinas bajas: los puntos
+     suben al arranque del carrusel, donde el pulgar no pisa WhatsApp. */
+  .carousel-dots {
+    top: 0;
+    bottom: auto;
+    gap: 0.5rem;
   }
 }
 
@@ -1992,11 +2047,11 @@ section[id] {
     font-size: 0.9rem;
     max-width: 220px;
   }
-  .carousel-dots {
-    bottom: 4rem;
-    gap: 0.5rem;
-  }
   .carousel-dot {
+    width: 24px;
+    height: 24px;
+  }
+  .carousel-dot::after {
     width: 10px;
     height: 10px;
   }
@@ -2130,7 +2185,7 @@ section[id] {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 0.5rem;
-  padding: 0.85rem 1.1rem;
+  padding: 0.35rem 1.1rem;
   backdrop-filter: blur(5px);
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
@@ -2144,6 +2199,7 @@ section[id] {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  min-height: 44px;
   color: var(--text);
   font-size: 1.1rem;
   letter-spacing: 0.04em;
@@ -2579,6 +2635,17 @@ section[id] {
   box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
 }
 
+/* El círculo entero es el enlace. Antes el <a> medía solo lo que el SVG
+   (24px) y el resto del botón era una zona muerta en táctil. */
+.whatsapp-float a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
 .whatsapp-float:active {
   transform: scale(0.95);
 }
@@ -2691,6 +2758,16 @@ section[id] {
 
   .hamburger {
     display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+  }
+
+  .nav-menu .nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
   }
   
   .nav-menu {
@@ -2759,8 +2836,23 @@ section[id] {
 }
 
 @media (max-width: 480px) {
+  /* Header compacto: 105px de logo + padding se comían 1/6 de un 568px.
+     El alto real se declara una sola vez y `main`/`.hero` lo heredan. */
+  :root {
+    --header-h: 5.25rem;
+  }
+
+  .header-inner {
+    padding: 0.5rem 1rem;
+  }
+
+  .logo {
+    font-size: 2rem;
+    line-height: 1.1;
+  }
+
   main {
-    padding: 7rem 1rem 1rem;
+    padding: var(--header-h) 1rem 1rem;
   }
 
   /* Un solo margen lateral en móvil: main + .container + .section-small

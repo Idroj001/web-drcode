@@ -402,6 +402,18 @@ function initNavigation() {
     link.addEventListener('click', () => setOpen(false));
   });
 
+  /* En táctil no hay Escape ni hover: tocar fuera del panel lo cierra. */
+  document.addEventListener('click', (event) => {
+    if (!navMenu.classList.contains('active')) return;
+    if (navMenu.contains(event.target) || hamburger.contains(event.target)) return;
+    setOpen(false);
+  });
+
+  /* Al volver a escritorio el panel deja de existir como menú desplegable. */
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768 && navMenu.classList.contains('active')) setOpen(false);
+  });
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && navMenu.classList.contains('active')) {
       setOpen(false);
@@ -492,7 +504,19 @@ function initServicePanels() {
   toggle.setAttribute('aria-expanded', 'true');
   const glyph = toggle.querySelector('[aria-hidden="true"]');
   if (glyph) glyph.textContent = '\u2212';
-  panel.scrollIntoView({ block: 'center' });
+
+  /* El detalle cuelga del panel: al abrirlo queremos ver su cabecera (nombre y
+     precio), no el detalle pegado al borde. El navegador saltará solo al hash
+     ahora que el detalle existe, así que le damos al propio detalle un margen
+     de scroll igual a su distancia al panel: el salto del fragmento y el
+     nuestro terminan en el mismo sitio, sin pelearse. */
+  const entry = panel.closest('.term-panel') || panel;
+  const distance = Math.max(
+    0,
+    Math.round(panel.getBoundingClientRect().top - entry.getBoundingClientRect().top),
+  );
+  panel.style.scrollMarginTop = `calc(var(--header-h) + 1rem + ${distance}px)`;
+  entry.scrollIntoView({ block: 'start' });
 }
 
 function initServiceCarousel() {
@@ -504,6 +528,9 @@ function initServiceCarousel() {
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const initial = items.findIndex(el => el.classList.contains('is-active'));
+  /* Debajo de 900px la lista va en una columna y el hover no existe: el
+     primer toque navega al detalle en vez de reordenar la portada. */
+  const oneColumn = window.matchMedia('(max-width: 900px)');
   let sequence = initial > 0
     ? [items[initial], ...items.slice(0, initial), ...items.slice(initial + 1)]
     : items.slice();
@@ -565,8 +592,9 @@ function initServiceCarousel() {
     const item = link && link.closest('.service-item');
     if (!item || !items.includes(item)) return;
     /* La tarjeta ya elegida conserva su enlace al detalle; las demás solo
-       suben al primer puesto. */
+       suben al primer puesto en escritorio. En móvil todas navegan. */
     if (sequence[0] === item) return;
+    if (oneColumn.matches) return;
 
     event.preventDefault();
     select(item);
@@ -799,6 +827,9 @@ function initSkillsCarousel() {
   const slides = container.querySelectorAll('.carousel-slide');
   const dots = container.querySelectorAll('.carousel-dot');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  /* En táctil no hay hover que pause: si el carrusel avanza solo, cambia el
+     texto mientras lo estás leyendo. Ahí manda el swipe. */
+  const noHover = window.matchMedia('(hover: none)');
   let current = 0;
   let interval = null;
 
@@ -821,7 +852,7 @@ function initSkillsCarousel() {
 
   function start() {
     stop();
-    if (reduceMotion.matches) return;
+    if (reduceMotion.matches || noHover.matches) return;
     interval = setInterval(next, 3000);
   }
 
@@ -869,6 +900,33 @@ function initSkillsCarousel() {
   if (typeof reduceMotion.addEventListener === 'function') {
     reduceMotion.addEventListener('change', syncAutoplay);
   }
+
+  if (typeof noHover.addEventListener === 'function') {
+    noHover.addEventListener('change', syncAutoplay);
+  }
+
+  /* Swipe horizontal: el carrusel de puntos es pequeño para dedos y en táctil
+     es la vía principal. El umbral evita que un toque normal cambie slide. */
+  let touchStart = null;
+
+  container.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'mouse') return;
+    touchStart = { x: event.clientX, y: event.clientY };
+  });
+
+  const endSwipe = (event) => {
+    if (!touchStart) return;
+    const dx = event.clientX - touchStart.x;
+    const dy = event.clientY - touchStart.y;
+    touchStart = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    goTo(dx < 0
+      ? (current + 1) % slides.length
+      : (current - 1 + slides.length) % slides.length);
+  };
+
+  container.addEventListener('pointerup', endSwipe);
+  container.addEventListener('pointercancel', () => { touchStart = null; });
 
   start();
 }
