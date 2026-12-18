@@ -59,7 +59,7 @@
 
   /* Cabecera, footer y canvas */
   --header-footer-bg: rgba(255, 255, 255, 0.78);
-  --matrix-opacity: 0.22;
+  --matrix-opacity: 0.40;
   --focus-ring: #00663f;
 
   /* Alto reservado para el header fijo. `main`, `.hero` y los anclajes lo

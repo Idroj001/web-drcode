@@ -18,6 +18,17 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>
+    /* GitHub Pages sirve este 404 para cualquier ruta: sin base, las rutas
+       relativas de css/js apuntan a una profundidad inexistente. */
+    (function () {
+      if (location.pathname.indexOf('/web-drcode/') === 0) {
+        var base = document.createElement('base');
+        base.href = '/web-drcode/';
+        document.head.appendChild(base);
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 </head>

@@ -35,8 +35,8 @@ test.describe('servicios: paneles de precios', () => {
     expect(items).toHaveLength(11);
     items.forEach((item) => {
       expect(item.price, `${item.name}: precio mínimo`).toBeGreaterThanOrEqual(30);
-      // El 75% OFF real: el tachado es 4× lo que se paga.
-      expect(item.old, `${item.name}: descuento`).toBe(item.price * 4);
+      // El 50% OFF real: el tachado es 2× lo que se paga.
+      expect(item.old, `${item.name}: descuento`).toBe(item.price * 2);
     });
 
     const premium = [
